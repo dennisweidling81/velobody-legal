@@ -161,6 +161,7 @@
         <li>Körper- und BIA-Messwerte (z.&nbsp;B. Gewicht, Muskelanteil, Körperfett sowie optionale importierte BIA-Details wie Grundumsatz/BMR, Phasenwinkel oder Viszeralfett),</li>
         <li>optionale Profil- und Erststart-Angaben zur Grundumsatz-Schätzung (Alter, Geschlecht, Körpergröße, Startgewicht, Körperform-Auswahl, Fitnesslevel),</li>
         <li>lokale Sitzungsberichte und Darstellungsfilter in der Analyse sowie App-Einstellungen (z.&nbsp;B. Sprache, Design, Wochenziele),</li>
+        <li>eine lokale Export-Historie (<code>velobody_v1_backup_history</code>) mit bis zu 30 Metadaten-Einträgen durchgeführter JSON-Backups (Dateiname, Exportzeitpunkt, Dateigröße, Anzahl Trainings/Messungen/Pläne sowie ggf. Android-<code>contentUri</code>; nicht Bestandteil des exportierten Backup-JSONs),</li>
         <li>ein optional von dir selbst hinterlegter Google-Gemini-API-Schlüssel (ausschließlich lokal gespeichert).</li>
       </ul>
       <p>
@@ -188,7 +189,8 @@
       <h2>5. Geräteberechtigungen, Kamera &amp; Backups</h2>
       <ul>
         <li><strong>Kamera &amp; Bildauswahl (optional):</strong> Zugriff erfolgt erst, wenn du aktiv einen Geräte-Foto-Scan oder den Import eines BIA-Körperanalyse-Berichts startest. Aufgenommene oder ausgewählte Fotos werden <strong>nur im Arbeitsspeicher (RAM)</strong> verarbeitet und weder dauerhaft in der App-Datenbank noch auf einem Server des Entwicklers abgelegt.</li>
-        <li><strong>Lokaler Export &amp; Import (JSON / CSV / PDF):</strong> Ein Backup-Export oder -Import sowie die Erstellung von PDF-Berichten erfolgt ausschließlich auf deinen ausdrücklichen Befehl hin. Ein optional hinterlegter <code>geminiApiKey</code> wird aus JSON- und CSV-Backups grundsätzlich <strong>ausgeschlossen</strong> und nicht exportiert.</li>
+        <li><strong>Lokaler Export &amp; Import (JSON / CSV / PDF):</strong> Ein Backup-Export oder -Import sowie die Erstellung von PDF-Berichten erfolgt ausschließlich auf deinen ausdrücklichen Befehl hin. Manuelle JSON-Backups werden auf Android als <code>velobody-backup-YYYY-MM-DD_HH-mm-ss.json</code> im öffentlichen Unterordner <code>Download/VeloBody/</code> gespeichert (ab Android 10 / API&nbsp;29+ über <code>MediaStore.Downloads</code> ohne zusätzliche Speicher-Berechtigung; auf Android 6–9 / API&nbsp;23–28 über <code>WRITE_EXTERNAL_STORAGE</code> mit <code>maxSdkVersion="29"</code>). Im Web-/Desktop-Browser erfolgt ein regulärer lokaler Datei-Download. Ein optional hinterlegter <code>geminiApiKey</code> wird aus JSON- und CSV-Backups grundsätzlich <strong>ausgeschlossen</strong> und nicht exportiert.</li>
+        <li><strong>Aktives Teilen von Backups (Android):</strong> Die Weitergabe einer exportierten Backup-Datei über den nativen Android-Teilen-Dialog (<code>Intent.ACTION_SEND</code>) an eine von dir gewählte App erfolgt ausschließlich auf deinen ausdrücklichen Tipp auf das Teilen-Symbol – es findet keine automatische Hintergrund-Übertragung statt.</li>
       </ul>
     </section>
 
@@ -245,9 +247,18 @@
         jederzeit selbst vollständig und unwiderruflich entfernen:
       </p>
       <ul>
-        <li>in den App-Einstellungen unter <strong>Daten &amp; Backup &rarr; Alle Daten löschen</strong> (entfernt alle <code>velobody_v1_*</code>-Schlüssel sowie etwaige Altschlüssel aus früheren Versionen), oder</li>
+        <li>in den App-Einstellungen unter <strong>Daten &amp; Backup &rarr; Alle Daten löschen</strong> (entfernt alle <code>velobody_v1_*</code>-Schlüssel einschließlich <code>velobody_v1_backup_history</code> sowie etwaige Altschlüssel aus früheren Versionen), oder</li>
         <li>durch vollständige Deinstallation der App von deinem Endgerät.</li>
       </ul>
+      <div class="card notice">
+        <p>
+          <strong>Hinweis zu exportierten Backup-Dateien:</strong> Die Aktion <strong>„Liste leeren“</strong>
+          in der Export-Historie entfernt ausschließlich die Anzeige in der App. Auch bei
+          <strong>„Alle Daten löschen“</strong> oder nach einer Deinstallation verbleiben bereits manuell
+          nach <code>Download/VeloBody/</code> exportierte <code>.json</code>-Dateien auf deinem Gerät, bis
+          du sie selbst über den Dateimanager löschst.
+        </p>
+      </div>
       <p>
         Im Rahmen der DSGVO stehen dir gegenüber dem Verantwortlichen das Recht auf Auskunft
         (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16 DSGVO), Löschung (Art.&nbsp;17 DSGVO),
